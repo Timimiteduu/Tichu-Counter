@@ -1,4 +1,4 @@
-const CACHE = 'tichu-v3';
+const CACHE = 'tichu-v4';
 const FILES = ['./', 'index.html', 'style.css', 'app.js', 'manifest.json',
   'icon-180.png', 'icon-192.png', 'icon-512.png'];
 
