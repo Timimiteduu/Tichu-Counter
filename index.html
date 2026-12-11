@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Tichu">
+  <meta name="theme-color" content="#7a1018">
+  <link rel="manifest" href="manifest.json">
+  <link rel="apple-touch-icon" href="icon-180.png">
+  <link rel="icon" type="image/png" href="icon-192.png">
+  <link rel="stylesheet" href="style.css">
+  <title>Tichu Counter</title>
+</head>
+<body>
+  <canvas id="confetti"></canvas>
+
+  <!-- Setup: Teamnamen -->
+  <section id="setup" class="screen hidden">
+    <div class="logo">
+      <span class="logo-dragon">🐉</span>
+      <h1>Tichu</h1>
+      <p class="logo-sub">Punktezähler</p>
+    </div>
+    <div class="suits">
+      <span class="suit jade">❖</span><span class="suit sword">⚔</span>
+      <span class="suit pagoda">⛩</span><span class="suit star">★</span>
+    </div>
+    <form id="setup-form" class="paper">
+      <p class="hint">Wie heissen eure Teams?</p>
+      <label class="name-field t0">
+        <span>Team 1</span>
+        <input id="name-0" type="text" maxlength="20" placeholder="z.B. Die Drachen" autocomplete="off">
+      </label>
+      <div class="vs">vs.</div>
+      <label class="name-field t1">
+        <span>Team 2</span>
+        <input id="name-1" type="text" maxlength="20" placeholder="z.B. Die Phönixe" autocomplete="off">
+      </label>
+      <button type="submit" class="primary">Karten mischen &amp; los! 🎴</button>
+    </form>
+  </section>
+
+  <!-- Spiel -->
+  <section id="game" class="screen hidden">
+    <header>
+      <h1><span class="mini-dragon">🐉</span> Tichu</h1>
+      <div class="header-actions">
+        <button id="undo-btn" class="icon-btn" aria-label="Letzten Eintrag rückgängig machen">↶</button>
+        <button id="reset-btn" class="reset">Reset</button>
+      </div>
+    </header>
+
+    <div class="teams">
+      <div class="team card t0" data-team="0">
+        <span class="corner tl">❖</span><span class="corner br">❖</span>
+        <div class="crown" aria-hidden="true">👑</div>
+        <h2 class="team-name"></h2>
+        <div class="score">0</div>
+        <div class="progress"><div class="progress-bar"></div></div>
+        <form class="points-form">
+          <button type="button" class="pm sub" aria-label="Punkte abziehen">−</button>
+          <input type="text" inputmode="numeric" placeholder="Pkt." aria-label="Punkte">
+          <button type="submit" class="pm" aria-label="Punkte hinzufügen">+</button>
+        </form>
+        <div class="tichu-buttons">
+          <button class="tichu small" data-points="100" data-label="kleines Tichu">⭐ kleines Tichu</button>
+          <button class="tichu grand" data-points="200" data-label="grosses Tichu">🐉 grosses Tichu</button>
+          <button class="tichu blind" data-points="400" data-label="blindes Tichu">🙈 blindes Tichu</button>
+        </div>
+      </div>
+
+      <div class="team card t1" data-team="1">
+        <span class="corner tl">⛩</span><span class="corner br">⛩</span>
+        <div class="crown" aria-hidden="true">👑</div>
+        <h2 class="team-name"></h2>
+        <div class="score">0</div>
+        <div class="progress"><div class="progress-bar"></div></div>
+        <form class="points-form">
+          <button type="button" class="pm sub" aria-label="Punkte abziehen">−</button>
+          <input type="text" inputmode="numeric" placeholder="Pkt." aria-label="Punkte">
+          <button type="submit" class="pm" aria-label="Punkte hinzufügen">+</button>
+        </form>
+        <div class="tichu-buttons">
+          <button class="tichu small" data-points="100" data-label="kleines Tichu">⭐ kleines Tichu</button>
+          <button class="tichu grand" data-points="200" data-label="grosses Tichu">🐉 grosses Tichu</button>
+          <button class="tichu blind" data-points="400" data-label="blindes Tichu">🙈 blindes Tichu</button>
+        </div>
+      </div>
+    </div>
+
+    <p class="goal">Ziel: <strong>1000</strong> Punkte</p>
+
+    <section class="history paper">
+      <h3>📜 Verlauf <small>– tippe ✕ um einen Fehler zu löschen</small></h3>
+      <ul id="history-list"></ul>
+      <p id="history-empty" class="history-empty">Noch keine Punkte. Mischt die Karten! 🃏</p>
+    </section>
+  </section>
+
+  <!-- Dialog -->
+  <div id="modal" class="modal hidden" role="dialog" aria-modal="true">
+    <div class="modal-box card">
+      <div id="modal-emoji" class="modal-emoji"></div>
+      <p id="modal-title" class="modal-title"></p>
+      <p id="modal-question" class="modal-question"></p>
+      <div class="modal-actions" id="modal-actions"></div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast hidden"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
