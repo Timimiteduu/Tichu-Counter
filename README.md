@@ -2,7 +2,7 @@
 
 Ein verspielter Punktezähler für das Kartenspiel **Tichu** – als Web-App, die man auf dem iPhone zum Home-Bildschirm hinzufügen kann.
 
-**▶️ Spielen:** https://timimiteduu.github.io/tichu-counter/
+**▶️ Spielen:** https://timimiteduu.github.io/Tichu-Counter/
 
 ## Features
 - Teamnamen beim Start festlegen
