@@ -1,4 +1,4 @@
-const CACHE = 'tichu-v4';
+const CACHE = 'tichu-v5';
 const FILES = ['./', 'index.html', 'style.css', 'app.js', 'manifest.json',
   'icon-180.png', 'icon-192.png', 'icon-512.png'];
 
@@ -13,7 +13,6 @@ self.addEventListener('activate', e => {
   self.clients.claim();
 });
 
-// Network first, Cache als Fallback (offline)
 self.addEventListener('fetch', e => {
   if (e.request.method !== 'GET') return;
   e.respondWith(

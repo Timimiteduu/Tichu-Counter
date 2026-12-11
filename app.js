@@ -4,9 +4,6 @@ const GOAL = 1000;
 const $ = (sel, root = document) => root.querySelector(sel);
 const $$ = (sel, root = document) => [...root.querySelectorAll(sel)];
 
-/* ---------- State ----------
-   history ist die einzige Quelle der Wahrheit; die Punktestände werden daraus berechnet,
-   damit jeder Eintrag einzeln gelöscht (= Fehler korrigiert) werden kann. */
 let state = migrate(load()) || freshState();
 
 function freshState(names = ['', '']) {
@@ -18,7 +15,6 @@ function load() {
 function migrate(s) {
   if (!s) return null;
   if (!Array.isArray(s.history)) {
-    // Alte Version speicherte nur Punktestände
     const scores = s.scores || [0, 0];
     s.history = scores.map((p, team) => p ? { id: uid(), team, points: p, label: 'Übertrag' } : null).filter(Boolean);
     delete s.scores;
@@ -36,7 +32,6 @@ function scores() {
   return s;
 }
 
-/* ---------- Render ---------- */
 function render() {
   $('#setup').classList.toggle('hidden', state.started);
   $('#game').classList.toggle('hidden', !state.started);
@@ -83,12 +78,11 @@ function render() {
 function animateScore(team, positive) {
   const el = $(`.team[data-team="${team}"] .score`);
   el.classList.remove('up', 'down');
-  void el.offsetWidth; // Animation neu starten
+  void el.offsetWidth;
   el.classList.add(positive ? 'up' : 'down');
   setTimeout(() => el.classList.remove('up', 'down'), 600);
 }
 
-/* ---------- Aktionen ---------- */
 function addEntry(team, points, label) {
   if (!Number.isFinite(points) || points === 0) return;
   state.history.push({ id: uid(), team, points, label });
@@ -121,7 +115,7 @@ function checkWinner() {
   const reached = [0, 1].filter(i => s[i] >= GOAL);
   if (!reached.length) return;
   const w = reached.length === 2 ? (s[0] >= s[1] ? 0 : 1) : reached[0];
-  if (reached.length === 2 && s[0] === s[1]) return; // Gleichstand: weiterspielen
+  if (reached.length === 2 && s[0] === s[1]) return;
   state.winner = w;
   save();
   setTimeout(() => {
@@ -139,7 +133,6 @@ function newGame() {
   render();
 }
 
-/* ---------- Modal ---------- */
 function showModal(emoji, title, question, buttons) {
   $('#modal-emoji').textContent = emoji;
   $('#modal-title').textContent = title;
@@ -158,7 +151,6 @@ function showModal(emoji, title, question, buttons) {
 function hideModal() { $('#modal').classList.add('hidden'); }
 $('#modal').addEventListener('click', e => { if (e.target.id === 'modal') hideModal(); });
 
-/* ---------- Toast ---------- */
 let toastTimer;
 function toast(msg) {
   const t = $('#toast');
@@ -169,7 +161,6 @@ function toast(msg) {
   toastTimer = setTimeout(() => t.classList.add('hidden'), 2200);
 }
 
-/* ---------- Konfetti ---------- */
 const canvas = $('#confetti');
 const ctx = canvas.getContext('2d');
 let particles = [];
@@ -214,7 +205,6 @@ function tick() {
   else { confettiRunning = false; ctx.clearRect(0, 0, innerWidth, innerHeight); }
 }
 
-/* ---------- Events ---------- */
 $('#setup-form').addEventListener('submit', e => {
   e.preventDefault();
   state = freshState([$('#name-0').value.trim(), $('#name-1').value.trim()]);
@@ -263,7 +253,6 @@ $$('.tichu').forEach(btn => {
 
 $('#undo-btn').addEventListener('click', undo);
 
-// Drache spuckt Feuer beim Antippen
 function breatheFire(dragon) {
   dragon.classList.remove('roar');
   void dragon.offsetWidth;
@@ -272,7 +261,7 @@ function breatheFire(dragon) {
   if (navigator.vibrate) navigator.vibrate([20, 30, 20]);
 
   const r = dragon.getBoundingClientRect();
-  const mouthX = r.left + r.width * 0.18;   // Maul oben links
+  const mouthX = r.left + r.width * 0.18;
   const mouthY = r.top + r.height * 0.3;
   const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const flames = reduced ? 3 : 16;
@@ -296,7 +285,6 @@ function breatheFire(dragon) {
 }
 $$('.logo-dragon, .mini-dragon').forEach(d => d.addEventListener('click', () => breatheFire(d)));
 
-// Startseite: Farb-Karten leuchten beim Antippen (iPhone hat kein Hover)
 $$('.suit').forEach(card => {
   card.addEventListener('click', () => {
     const on = !card.classList.contains('glow');
@@ -314,7 +302,6 @@ $('#reset-btn').addEventListener('click', () => {
 
 render();
 
-/* ---------- Offline-Support ---------- */
 if ('serviceWorker' in navigator) {
   window.addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
 }
